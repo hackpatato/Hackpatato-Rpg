@@ -3,10 +3,13 @@
 #include <time.h>
 #include "money.h"
 #include "buy.h"
+#include "save.h"
 
 int main(void) 
 {
-    printf("WELCOME HACKPATATO-RPG\n");    srand((unsigned int)time(NULL));
+    printf("WELCOME HACKPATATO-RPG\n");    
+    srand((unsigned int)time(NULL));
+    load_game();
     int choice = -1;
 
     while (choice != 0) {
@@ -16,7 +19,7 @@ int main(void)
         printf("3 - math quiz (math) \n");
         printf("4 - forest (forest) [need axe!] \n");
         printf("5 - market (market) \n");
-        printf("0 - EXİT  \n");
+        printf("0 - EXİT AND SAVE \n");
 
         if (scanf("%d", &choice) != 1) {
             printf("Gecersiz giris! Lutfen bir sayi gir.\n");
@@ -41,10 +44,11 @@ int main(void)
                 buy();
                 break;
             case 0:
-                printf("Oyundan cikiliyor...\n");
+                save_game();
+                printf("Exiting the game...\n");
                 break;
             default:
-                printf("Boyle bir secenek yok.\n");
+                printf("THERE IS NO SUCH OPTION.\n");
                 break;
         }
     }
