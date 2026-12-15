@@ -2,35 +2,74 @@
 extern int money;
 int blahaj = 0;
 extern int axe;
+int sword = 0;
+int potion = 0;
+
 
 
 int buy() 
 {
-    int axeprice = 200;    
-    printf("\nwelcome . what yo want to buy ? blahaj or axe?( if you want blahaj press 1 , if you want axe press 2)\n");
+    int userWant = -1;
+
+    while (userWant != 0) {
+        printf("1 - buy blahaj (9999) \n");
+        printf("2 - axe (200) \n");
+        printf("3 - sword (600) \n");
+        printf("4 - potion (300) \n");
+  
+
     int userWant;
     scanf("%d", &userWant);
-    if (userWant == 1 || userWant == 2) {
-        if (userWant == 1) {
-            if (money == 9999) {
-                blahaj = blahaj + 1;  
-                money = money - 9999;
+        if (scanf("%d", &userWant) != 1) {
+            printf("\nInvalid entry! Please enter a number.\n");
+            while (getchar() != '\n');
+            continue;
+        }
 
-            } else {
-            printf("\nYou don't have enough money . blahaj price is 9999 and your money only %d\n", money);
-            }
-        } else {
-        if (money == axeprice) {
-            printf("\ncongratulations, you have an axe, you can enter the forest with it\n");
-            axe = axe + 1;
-            money = money - axeprice;
-        } else {
-        printf("\nYou don't have enough money. axe price is %d and you have %d money\n", axeprice, money);
+        switch (userWant) {
+            case 1:
+                if (money >= 9999) {
+                    money = money - 9999;
+                    blahaj = blahaj + 1;
+                    printf("\nyou buyyed blahaj\n");
+                } else {
+                    printf("\nYou don't have enough money\n");
+                }
+                break;
+            case 2:
+                if (money >= 200) {
+                    money = money - 200;
+                    axe = axe + 1;
+                    printf("\nyou buyyed axe\n");
+
+                } else {
+                    printf("\nYou don't have enough money\n");
+                }
+                break;
+            case 3:
+                if (money >= 600) {
+                    money = money - 600;
+                    sword = sword + 1;
+                    printf("\nyou buyyed sword\n");
+                } else {
+                    printf("\nYou don't have enough money\n");
+                }
+                break;
+            case 4:
+                if (money >= 300) {
+                    money = money - 300;
+                    potion = potion + 1;
+                    printf("\nyou buyyed sword\n");
+
+                } else {
+                    printf("\nYou don't have enough money\n");
+
+                }
+                break;
+
+            default:
+                printf("THERE IS NO SUCH OPTION.\n");
+                break;
         }
-        }
-    
-    } else {
-    printf("\nwtf? you write %d\n", userWant);
     }
-    return 0;
 }

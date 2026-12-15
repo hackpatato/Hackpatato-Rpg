@@ -10,7 +10,7 @@ void save_game(void)
         return;
     }
 
-    fprintf(fp, "%d %d %d\n", money, axe, blahaj);
+    fprintf(fp, "%d %d %d %d %d \n", money, axe, blahaj, potion, sword);
     fclose(fp);
     printf("Game saved (%s).\n", SAVE_FILE);
 }
@@ -22,12 +22,14 @@ void load_game(void)
         return;
     }
 
-    int saved_money, saved_axe, saved_blahaj;
-    if (fscanf(fp, "%d %d %d", &saved_money, &saved_axe, &saved_blahaj) == 3) {
+    int saved_money, saved_axe, saved_blahaj, saved_potion, saved_sword;
+    if (fscanf(fp, "%d %d %d %d %d", &saved_money, &saved_axe, &saved_blahaj, &saved_potion, &saved_sword) == 5) {
         money = saved_money;
         axe = saved_axe;
         blahaj = saved_blahaj;
-        printf("Game save loaded successfully! Money: %d | Axe: %d | Blahaj: %d\n", money, axe, blahaj);
+        potion = saved_potion;
+        sword = saved_sword;
+        printf("Game save loaded successfully! Money: %d | Axe: %d | Blahaj: %d | Potion: %d | sword : %d\n", money, axe, blahaj, potion, sword);
     }
 
     fclose(fp);

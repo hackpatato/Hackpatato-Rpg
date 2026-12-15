@@ -5,18 +5,18 @@ int axe = 0;
 
 int randdice(void) 
 {
-    return (rand() % 100);
+    return (rand() % 32);
 }
 
 int dice() 
 {
     int diceNumber;
     diceNumber = randdice();
-    printf("\nİF WANT ROLL DİCE WRİTE YOUR NUMBER\n.");
+    printf("\nİF WANT ROLL DİCE WRİTE YOUR NUMBER (0-32)\n.");
     int diceinputs;
     scanf("%d", &diceinputs);
     if (diceinputs == diceNumber) {
-        money = money + 25;
+        money = money + 100;
     } else {
         printf("\nyou are wrong real number is %d\n", diceNumber);
         return 0;
@@ -71,6 +71,12 @@ int forest()
     
     } else {
         int forestmoney = randaxe();
-        money = money + forestmoney * axe;
+        int forest1;
+        forest1 = money + forestmoney * axe;
+        if (forestmoney >= 200) {
+            money = money + 200;
+        } else {
+        money = forest1;
+        }
     }
 }
